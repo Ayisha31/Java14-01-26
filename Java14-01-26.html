@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>50 Mini Apps</title>
+<style>
+
+body{
+    font-family:Arial;
+    margin:20px;
+    background:#f5f5f5;
+}
+.app{
+    background:white;
+    padding:15px;
+    margin:10px;
+    border-radius:5px;
+    box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+input,select,textarea{
+    margin:5px;
+    padding:8px;
+    border:1px solid #ddd;
+}
+button{
+    padding:8px 12px;
+    margin:2px;
+    border:none;
+    cursor:pointer;
+}
+.btn-green{
+    background:#4CAF50;
+    color:white;
+}
+.btn-blue{
+    background:#2196F3;
+    color:white;
+}
+.btn-red{
+    background:#f44336;
+    color:white;
+}
+</style>
+</head>
+<body>
+<h1>50 Mini Apps</h1>
+
+<!-- App 1: Login System -->
+<div class="app">
+<h3>1. Login System</h3>
+<input id="user1" placeholder="Username">
+<input id="pass1" type="password" placeholder="Password">
+<button class="btn-green" onclick="login1()">Login</button>
+<button class="btn-red" onclick="logout1()">Logout</button>
+<p>Status: <span id="status1">Not logged in</span></p>
+<script>
+function login1(){localStorage.setItem('user1',document.getElementById('user1').value);update1();}
+function logout1(){localStorage.removeItem('user1');update1();}
+function update1(){let u=localStorage.getItem('user1');document.getElementById('status1').textContent=u?'Logged in as '+u:'Not logged in';}
+update1();
+</script>
+</div>
+
+<!-- App 2: CRUD Users -->
+<div class="app">
+<h3>2. CRUD Users</h3>
+<input id="name2" placeholder="Name">
+<input id="email2" placeholder="Email">
+<button class="btn-green" onclick="addUser2()">Add</button>
+<div id="users2"></div>
+<script>
+let users2=JSON.parse(localStorage.getItem('users2'))||[];
+function showUsers2(){
+let html='';
+users2.forEach((u,i)=>html+=`<div>${u.name} (${u.email}) 
+<button onclick="editUser2(${i})">Edit</button>
+<button class="btn-red" onclick="deleteUser2(${i})">X</button></div>`);
+document.getElementById('users2').innerHTML=html;
+}
+function addUser2(){
+users2.push({name:document.getElementById('name2').value,email:document.getElementById('email2').value});
+localStorage.setItem('users2',JSON.stringify(users2));
+showUsers2();
+}
+function editUser2(i){document.getElementById('name2').value=users2[i].name;document.getElementById('email2').value=users2[i].email;}
+function deleteUser2(i){users2.splice(i,1);localStorage.setItem('users2',JSON.stringify(users2));showUsers2();}
+showUsers2();
+</script>
+</div>
+
+<!-- App 3: Table Search -->
+<div class="app">
+<h3>3. Table Search</h3>
+<input id="search3" onkeyup="searchTable3()" placeholder="Search...">
+<table border=1>
+<tr><td>John</td><td>john@email.com</td></tr>
+<tr><td>Jane</td><td>jane@email.com</td></tr>
+<tr><td>Bob</td><td>bob@email.com</td></tr>
+</table>
+<script>
+function searchTable3(){
+let s=document.getElementById('search3').value.toLowerCase();
+let rows=document.getElementsByTagName('tr');
+for(let r of rows) r.style.display=r.textContent.toLowerCase().includes(s)?'':'none';
+}
+</script>
+</div>
+
+<!-- App 4: Form Validation -->
+<div class="app">
+<h3>4. Form Validation</h3>
+<input id="name4" placeholder="Name (min 3)">
+<span id="error4"></span><br>
+<button onclick="validate4()">Submit</button>
+<script>
+function validate4(){
+let n=document.getElementById('name4').value;
+document.getElementById('error4').textContent=n.length<3?'❌ Too short':'✅ OK';
+}
+</script>
+</div>
+
+<!-- App 5: To-Do App -->
+<div class="app">
+<h3>5. To-Do List</h3>
+<input id="todo5" placeholder="Task">
+<button onclick="addTodo5()">Add</button>
+<div id="todos5"></div>
+<script>
+let todos5=JSON.parse(localStorage.getItem('todos5'))||[];
+function showTodos5(){
+document.getElementById('todos5').innerHTML=todos5.map((t,i)=>`<div>${t} <button class="btn-red" onclick="removeTodo5(${i})">X</button></div>`).join('');
+}
+function addTodo5(){
+todos5.push(document.getElementById('todo5').value);
+localStorage.setItem('todos5',JSON.stringify(todos5));
+showTodos5();
+}
+function removeTodo5(i){todos5.splice(i,1);localStorage.setItem('todos5',JSON.stringify(todos5));showTodos5();}
+showTodos5();
+</script>
+</div>
+
+<!-- App 6: Theme Switcher -->
+<div class="app">
+<h3>6. Theme Switcher</h3>
+<button onclick="setTheme6('light')">Light</button>
+<button onclick="setTheme6('dark')">Dark</button>
+<script>
+function setTheme6(t){localStorage.setItem('theme6',t);document.body.style.background=t=='dark'?'#333':'white';}
+if(localStorage.getItem('theme6')) setTheme6(localStorage.getItem('theme6'));
+</script>
+</div>
+
+<!-- App 7: Pagination -->
+<div class="app">
+<h3>7. Pagination</h3>
+<div id="page7"></div>
+<button onclick="prev7()">Prev</button>
+<button onclick="next7()">Next</button>
+<script>
+let page7=1;
+function showPage7(){
+let items=['Item 1','Item 2','Item 3','Item 4','Item 5'];
+document.getElementById('page7').textContent=items[page7-1];
+}
+function prev7(){if(page7>1){page7--;showPage7();}}
+function next7(){if(page7<5){page7++;showPage7();}}
+showPage7();
+</script>
+</div>
+
+<!-- App 8: Modal -->
+<div class="app">
+<h3>8. Modal</h3>
+<button onclick="showModal8()">Open Modal</button>
+<div id="modal8" style="display:none;position:fixed;background:white;padding:20px;border:1px solid #000;">
+Modal Content <button onclick="hideModal8()">Close</button>
+</div>
+<script>
+function showModal8(){document.getElementById('modal8').style.display='block';}
+function hideModal8(){document.getElementById('modal8').style.display='none';}
+</script>
+</div>
+
+<!-- App 9: Multi-Step Form -->
+<div class="app">
+<h3>9. Multi-Step Form</h3>
+<div id="step9">Step 1: <input placeholder="Name"></div>
+<button onclick="nextStep9()">Next</button>
+<script>
+let step9=1;
+function nextStep9(){
+step9++;
+document.getElementById('step9').innerHTML=`Step ${step9}: <input placeholder="Step ${step9}">`;
+}
+</script>
+</div>
+
+<!-- App 10: Dashboard -->
+<div class="app">
+<h3>10. Dashboard</h3>
+<button onclick="showSection10('home')">Home</button>
+<button onclick="showSection10('profile')">Profile</button>
+<div id="content10">Home Content</div>
+<script>
+function showSection10(s){
+document.getElementById('content10').textContent=s+' content';
+}
+</script>
+</div>
+
+<!-- App 11: Search Suggestions -->
+<div class="app">
+<h3>11. Search Suggestions</h3>
+<input id="search11" onkeyup="suggest11()" placeholder="Search...">
+<div id="suggest11"></div>
+<script>
+function suggest11(){
+let val=document.getElementById('search11').value;
+let suggestions=['apple','banana','cherry'];
+let filtered=suggestions.filter(s=>s.includes(val));
+document.getElementById('suggest11').innerHTML=filtered.map(s=>`<div>${s}</div>`).join('');
+}
+</script>
+</div>
+
+<!-- App 12: Password Strength -->
+<div class="app">
+<h3>12. Password Strength</h3>
+<input id="pass12" onkeyup="checkPass12()" type="password">
+<div id="strength12"></div>
+<script>
+function checkPass12(){
+let p=document.getElementById('pass12').value;
+let s='';
+if(p.length==0) s='';
+else if(p.length<6) s='❌ Weak';
+else if(p.length<10) s='⚠️ Medium';
+else s='✅ Strong';
+document.getElementById('strength12').textContent=s;
+}
+</script>
+</div>
+
+<!-- App 13: Notifications -->
+<div class="app">
+<h3>13. Notifications</h3>
+<button onclick="notify13()">Show Notification</button>
+<div id="notif13"></div>
+<script>
+function notify13(){
+let d=document.getElementById('notif13');
+d.innerHTML='New notification!';
+setTimeout(()=>d.innerHTML='',2000);
+}
+</script>
+</div>
+
+<!-- App 14: Auto-Save -->
+<div class="app">
+<h3>14. Auto-Save</h3>
+<textarea id="text14" onkeyup="save14()" placeholder="Type..."></textarea>
+<script>
+function save14(){
+localStorage.setItem('text14',document.getElementById('text14').value);
+}
+document.getElementById('text14').value=localStorage.getItem('text14')||'';
+</script>
+</div>
+
+<!-- App 15: Profile Preview -->
+<div class="app">
+<h3>15. Profile Preview</h3>
+<input id="name15" onkeyup="updatePreview15()" placeholder="Name">
+<div id="preview15"></div>
+<script>
+function updatePreview15(){
+document.getElementById('preview15').textContent='Preview: '+document.getElementById('name15').value;
+}
+</script>
+</div>
+
+<!-- App 16: Sortable Table -->
+<div class="app">
+<h3>16. Sortable Table</h3>
+<table border=1>
+<tr><td onclick="sort16()">Name</td><td>Age</td></tr>
+<tr><td>John</td><td>25</td></tr>
+<tr><td>Alice</td><td>30</td></tr>
+</table>
+<script>
+function sort16(){alert('Sorting...');}
+</script>
+</div>
+
+<!-- App 17: Navbar -->
+<div class="app">
+<h3>17. Responsive Navbar</h3>
+<div style="background:#333;color:white;padding:10px;">
+<span>Home</span> | <span>About</span> | <span>Contact</span>
+</div>
+</div>
+
+<!-- App 18: Role-Based Access -->
+<div class="app">
+<h3>18. Role-Based UI</h3>
+<select id="role18" onchange="updateUI18()">
+<option>user</option><option>admin</option>
+</select>
+<div id="adminOnly18" style="display:none">Admin Panel</div>
+<script>
+function updateUI18(){
+let r=document.getElementById('role18').value;
+document.getElementById('adminOnly18').style.display=r=='admin'?'block':'none';
+}
+</script>
+</div>
+
+<!-- App 19: Cart -->
+<div class="app">
+<h3>19. Cart Logic</h3>
+<button onclick="addToCart19()">Add Item</button>
+<div>Cart: <span id="cart19">0</span> items</div>
+<script>
+let cart19=0;
+function addToCart19(){
+cart19++;
+document.getElementById('cart19').textContent=cart19;
+}
+</script>
+</div>
+
+<!-- App 20: Reusable Component -->
+<div class="app">
+<h3>20. Alert Component</h3>
+<button onclick="alert20('Hello!')">Show Alert</button>
+<script>
+function alert20(msg){alert(msg);}
+</script>
+</div>
+
+<!-- App 21: Dashboard Cards -->
+<div class="app">
+<h3>21. Dashboard Cards</h3>
+<div style="display:flex;">
+<div style="background:#4CAF50;color:white;padding:10px;margin:5px;">Card 1</div>
+<div style="background:#2196F3;color:white;padding:10px;margin:5px;">Card 2</div>
+</div>
+</div>
+
+<!-- App 22: Confirmation Dialog -->
+<div class="app">
+<h3>22. Confirm Dialog</h3>
+<button onclick="confirm22()">Delete</button>
+<script>
+function confirm22(){if(confirm('Sure?'))alert('Deleted');}
+</script>
+</div>
+
+<!-- App 23: Image Preview -->
+<div class="app">
+<h3>23. Image Preview</h3>
+<input type="file" id="img23" onchange="preview23()">
+<img id="preview23" height=50>
+<script>
+function preview23(){
+let file=document.getElementById('img23').files[0];
+if(file)document.getElementById('preview23').src=URL.createObjectURL(file);
+}
+</script>
+</div>
+
+<!-- App 24: Form Tracker -->
+<div class="app">
+<h3>24. Form Submission Tracker</h3>
+<button onclick="submit24()">Submit Form</button>
+<div>Submissions: <span id="count24">0</span></div>
+<script>
+let count24=0;
+function submit24(){
+count24++;
+document.getElementById('count24').textContent=count24;
+}
+</script>
+</div>
+
+<!-- App 25: Session Timeout -->
+<div class="app">
+<h3>25. Session Timeout</h3>
+<div>Last active: <span id="time25">now</span></div>
+<script>
+setInterval(()=>document.getElementById('time25').textContent=new Date().toLocaleTimeString(),1000);
+</script>
+</div>
+
+<!-- App 26: Settings -->
+<div class="app">
+<h3>26. Settings Manager</h3>
+<select id="setting26" onchange="saveSetting26()">
+<option value="1">Option 1</option>
+<option value="2">Option 2</option>
+</select>
+<script>
+function saveSetting26(){
+localStorage.setItem('setting26',document.getElementById('setting26').value);
+}
+document.getElementById('setting26').value=localStorage.getItem('setting26')||'1';
+</script>
+</div>
+
+<!-- App 27: Dynamic Dropdown -->
+<div class="app">
+<h3>27. Dynamic Dropdown</h3>
+<select id="select27">
+<option>Select...</option>
+</select>
+<script>
+let opts=['Option A','Option B'];
+opts.forEach(o=>{
+let opt=document.createElement('option');
+opt.textContent=o;
+document.getElementById('select27').appendChild(opt);
+});
+</script>
+</div>
+
+<!-- App 28: Search Highlight -->
+<div class="app">
+<h3>28. Search & Highlight</h3>
+<input id="search28" placeholder="Search text..." onkeyup="highlight28()">
+<div id="text28">Hello World Example</div>
+<script>
+function highlight28(){
+let t=document.getElementById('text28');
+let s=document.getElementById('search28').value;
+t.innerHTML='Hello World Example'.replace(new RegExp(s,'gi'),match=>`<mark>${match}</mark>`);
+}
+</script>
+</div>
+
+<!-- App 29: Progress Tracker -->
+<div class="app">
+<h3>29. Progress Tracker</h3>
+<div style="background:#ddd;width:200px;height:20px;">
+<div id="progress29" style="background:green;height:100%;width:50%"></div>
+</div>
+<button onclick="progress29()">Increase</button>
+<script>
+let w=50;
+function progress29(){
+w+=10;
+document.getElementById('progress29').style.width=w+'%';
+}
+</script>
+</div>
+
+<!-- App 30: Validation Library -->
+<div class="app">
+<h3>30. Validation Library</h3>
+<input id="val30" placeholder="Enter number">
+<button onclick="validate30()">Validate</button>
+<script>
+function validate30(){
+let v=document.getElementById('val30').value;
+alert(isNaN(v)?'Not a number':'Valid number');
+}
+</script>
+</div>
+
+<!-- App 31: Mini Admin Panel -->
+<div class="app">
+<h3>31. Mini Admin Panel</h3>
+<div>Admin View</div>
+<button>Manage Users</button>
+<button>Settings</button>
+</div>
+
+<!-- App 32: Activity Log -->
+<div class="app">
+<h3>32. Activity Log</h3>
+<button onclick="log32('Clicked')">Log Action</button>
+<div id="log32"></div>
+<script>
+function log32(action){
+let d=document.getElementById('log32');
+d.innerHTML+=new Date().toLocaleTimeString()+': '+action+'<br>';
+}
+</script>
+</div>
+
+<!-- App 33: Offline Data -->
+<div class="app">
+<h3>33. Offline Data</h3>
+<input id="data33" placeholder="Data">
+<button onclick="save33()">Save</button>
+<script>
+function save33(){
+localStorage.setItem('data33',document.getElementById('data33').value);
+}
+document.getElementById('data33').value=localStorage.getItem('data33')||'';
+</script>
+</div>
+
+<!-- App 34: Form Wizard -->
+<div class="app">
+<h3>34. Form Wizard</h3>
+<div id="step34">Step 1</div>
+<button onclick="next34()">Next</button>
+<script>
+let step34=1;
+function next34(){
+step34++;
+document.getElementById('step34').textContent='Step '+step34;
+}
+</script>
+</div>
+
+<!-- App 35: Notification Center -->
+<div class="app">
+<h3>35. Notification Center</h3>
+<button onclick="addNotif35()">Add Notification</button>
+<div id="notifs35"></div>
+<script>
+function addNotif35(){
+let d=document.getElementById('notifs35');
+d.innerHTML='New notification<br>'+d.innerHTML;
+}
+</script>
+</div>
+
+<!-- App 36: Grid Layout -->
+<div class="app">
+<h3>36. Grid Layout</h3>
+<div style="display:grid;grid-template-columns:auto auto;gap:5px;">
+<div style="background:#eee;padding:10px;">Item 1</div>
+<div style="background:#eee;padding:10px;">Item 2</div>
+</div>
+</div>
+
+<!-- App 37: Feedback Analyzer -->
+<div class="app">
+<h3>37. Feedback Analyzer</h3>
+<textarea id="feedback37"></textarea>
+<button onclick="analyze37()">Analyze</button>
+<script>
+function analyze37(){
+let f=document.getElementById('feedback37').value;
+alert(f.length>10?'Good feedback':'Too short');
+}
+</script>
+</div>
+
+<!-- App 38: State Management -->
+<div class="app">
+<h3>38. State Management</h3>
+<div>Counter: <span id="counter38">0</span></div>
+<button onclick="counter38++ ;document.getElementById('counter38').textContent=counter38">+</button>
+<script>
+let counter38=0;
+</script>
+</div>
+
+<!-- App 39: Tabs -->
+<div class="app">
+<h3>39. Tab System</h3>
+<button onclick="showTab39(1)">Tab 1</button>
+<button onclick="showTab39(2)">Tab 2</button>
+<div id="tab1">Content 1</div>
+<div id="tab2" style="display:none">Content 2</div>
+<script>
+function showTab39(n){
+document.getElementById('tab1').style.display=n==1?'block':'none';
+document.getElementById('tab2').style.display=n==2?'block':'none';
+}
+</script>
+</div>
+
+<!-- App 40: Search Filter -->
+<div class="app">
+<h3>40. Search Filter</h3>
+<input id="filter40" placeholder="Filter..." onkeyup="filter40()">
+<div class="item40">Apple</div>
+<div class="item40">Banana</div>
+<script>
+function filter40(){
+let v=document.getElementById('filter40').value.toLowerCase();
+document.querySelectorAll('.item40').forEach(e=>{
+e.style.display=e.textContent.toLowerCase().includes(v)?'block':'none';
+});
+}
+</script>
+</div>
+
+<!-- App 41: Form Rules Engine -->
+<div class="app">
+<h3>41. Form Rules Engine</h3>
+<input id="rule41" placeholder="Enter >10">
+<button onclick="checkRule41()">Check</button>
+<script>
+function checkRule41(){
+let v=document.getElementById('rule41').value;
+alert(v>10?'Valid':'Invalid');
+}
+</script>
+</div>
+
+<!-- App 42: Login Attempts -->
+<div class="app">
+<h3>42. Login Attempts</h3>
+<button onclick="attempt42()">Try Login</button>
+<div>Attempts: <span id="attempts42">0</span></div>
+<script>
+let attempts42=0;
+function attempt42(){
+attempts42++;
+document.getElementById('attempts42').textContent=attempts42;
+}
+</script>
+</div>
+
+<!-- App 43: Dynamic Content -->
+<div class="app">
+<h3>43. Dynamic Content Loader</h3>
+<button onclick="load43()">Load Content</button>
+<div id="content43"></div>
+<script>
+function load43(){
+document.getElementById('content43').textContent='Loaded content';
+}
+</script>
+</div>
+
+<!-- App 44: Reporting Dashboard -->
+<div class="app">
+<h3>44. Reporting Dashboard</h3>
+<div>Total Users: 100</div>
+<div>Active: 75</div>
+</div>
+
+<!-- App 45: Keyboard Access -->
+<div class="app">
+<h3>45. Keyboard Accessibility</h3>
+<button onclick="alert('Clicked')" accesskey="k">Press Alt+K</button>
+</div>
+
+<!-- App 46: Error Handling -->
+<div class="app">
+<h3>46. Error Handling</h3>
+<button onclick="try{throw 'Error!'}catch(e){alert('Caught: '+e)}">Test Error</button>
+</div>
+
+<!-- App 47: Theme Customizer -->
+<div class="app">
+<h3>47. Theme Customizer</h3>
+<input type="color" onchange="document.body.style.background=this.value">
+</div>
+
+<!-- App 48: Onboarding Flow -->
+<div class="app">
+<h3>48. Onboarding Flow</h3>
+<div id="step48">Welcome!</div>
+<button onclick="next48()">Next</button>
+<script>
+let step48=1;
+function next48(){
+step48++;
+document.getElementById('step48').textContent='Step '+step48;
+}
+</script>
+</div>
+
+<!-- App 49: Client Routing -->
+<div class="app">
+<h3>49. Client Routing</h3>
+<a href="#" onclick="route49('home')">Home</a>
+<a href="#" onclick="route49('about')">About</a>
+<div id="route49">Home Page</div>
+<script>
+function route49(p){
+document.getElementById('route49').textContent=p+' Page';
+}
+</script>
+</div>
+
+<!-- App 50: Complete Mini App -->
+<div class="app">
+<h3>50. Complete Mini App</h3>
+<div style="border:1px solid #ccc;padding:10px;">
+<h4>User Manager</h4>
+<input id="user50" placeholder="Name">
+<button onclick="addUser50()">Add</button>
+<div id="list50"></div>
+<button onclick="save50()">Save All</button>
+</div>
+<script>
+let users50=[];
+function addUser50(){
+users50.push(document.getElementById('user50').value);
+showUsers50();
+}
+function showUsers50(){
+document.getElementById('list50').innerHTML=users50.map(u=>`<div>${u}</div>`).join('');
+}
+function save50(){
+localStorage.setItem('users50',JSON.stringify(users50));
+alert('Saved!');
+}
+users50=JSON.parse(localStorage.getItem('users50'))||[];
+showUsers50();
+</script>
+</div>
+
+</body>
+</html>
